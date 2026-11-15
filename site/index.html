@@ -80,11 +80,44 @@
       }
       .topnav a:hover { color: var(--ink); }
       .topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--gold); }
+
+      /* ---------- hamburger (mobile) ---------- */
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      .hamburger {
+        display: none; appearance: none; cursor: pointer; background: transparent; border: 1px solid var(--line);
+        width: 44px; height: 44px; min-height: 44px; padding: 0; flex: 0 0 auto;
+        flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      }
+      .hamburger span.bar { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .22s ease, opacity .18s ease, background .2s; }
+      .hamburger:hover { border-color: var(--gold); }
+      .hamburger:hover span.bar { background: var(--gold-deep); }
+      .hamburger.is-open span.bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.is-open span.bar:nth-child(2) { opacity: 0; }
+      .hamburger.is-open span.bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu { display: none; border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 18px 30px rgba(27,24,17,.08); }
+      .mobile-menu.is-open { display: block; }
+      .mobile-menu-in { display: flex; flex-direction: column; padding-top: 6px; padding-bottom: 10px; }
+      .mobile-menu a {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 700; letter-spacing: .08em;
+        padding: 13px 2px; border-bottom: 1px solid var(--line); min-height: 48px;
+      }
+      .mobile-menu a:last-child { border-bottom: 0; }
+      .mobile-menu a .mm-en { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .22em; font-size: 11.5px; color: var(--ink-soft); }
+      .mobile-menu a:hover { color: var(--gold-deep); }
+      .mobile-menu a[aria-current="page"] { color: var(--gold-deep); }
+      .mobile-menu a[aria-current="page"] .mm-en { color: var(--gold-deep); }
       @media (max-width: 680px) {
-        .topbar-in { flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 6px; }
-        .wordmark { text-align: center; }
-        .topnav { justify-content: center; }
-        .topnav a { padding: 6px 8px; font-size: 12px; }
+        .topbar-in { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; }
+        .wordmark { text-align: left; }
+        .topnav { display: none; }
+        .hamburger { display: inline-flex; }
+      }
+      @media (min-width: 681px) {
+        .mobile-menu { display: none !important; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hamburger span.bar { transition: none; }
       }
 
       /* ---------- home hero ---------- */
@@ -249,7 +282,21 @@
           <a href="#bisonte" data-nav="bisonte">イルビゾンテ</a>
           <a href="#anteprima" data-nav="anteprima">アンテプリマ</a>
         </nav>
+        <button class="hamburger" type="button" id="hamburger-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="sr-only">メニュー</span>
+        </button>
       </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション">
+        <div class="wrap mobile-menu-in">
+          <a href="#top" data-nav="home">トップ<span class="mm-en">TOP</span></a>
+          <a href="#herve" data-nav="herve">エルベシャプリエ<span class="mm-en">HERVÉ CHAPELIER</span></a>
+          <a href="#bisonte" data-nav="bisonte">イルビゾンテ<span class="mm-en">IL BISONTE</span></a>
+          <a href="#anteprima" data-nav="anteprima">アンテプリマ<span class="mm-en">ANTEPRIMA</span></a>
+        </div>
+      </nav>
     </header>
 
     <main>
@@ -794,7 +841,7 @@
           for (var i = 0; i < views.length; i++) {
             views[i].classList.toggle("active", views[i].getAttribute("data-view") === page);
           }
-          var navs = document.querySelectorAll(".topnav a[data-nav]");
+          var navs = document.querySelectorAll(".topnav a[data-nav], .mobile-menu a[data-nav]");
           for (var j = 0; j < navs.length; j++) {
             if (navs[j].getAttribute("data-nav") === page) {
               navs[j].setAttribute("aria-current", "page");
@@ -804,9 +851,41 @@
           }
           document.title = TITLES[page];
         }
+        /* ---------- hamburger menu ---------- */
+        var hamburgerBtn = document.getElementById("hamburger-btn");
+        var mobileMenu = document.getElementById("mobile-menu");
+        function closeMenu(focusBack) {
+          if (!mobileMenu || !hamburgerBtn) return;
+          mobileMenu.classList.remove("is-open");
+          hamburgerBtn.classList.remove("is-open");
+          hamburgerBtn.setAttribute("aria-expanded", "false");
+          hamburgerBtn.setAttribute("aria-label", "メニューを開く");
+          if (focusBack) hamburgerBtn.focus();
+        }
+        function toggleMenu() {
+          if (!mobileMenu || !hamburgerBtn) return;
+          var open = mobileMenu.classList.toggle("is-open");
+          hamburgerBtn.classList.toggle("is-open", open);
+          hamburgerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          hamburgerBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+        }
+        if (hamburgerBtn) hamburgerBtn.addEventListener("click", toggleMenu);
+        if (mobileMenu) {
+          var mobileLinks = mobileMenu.querySelectorAll("a[data-nav]");
+          for (var m = 0; m < mobileLinks.length; m++) {
+            mobileLinks[m].addEventListener("click", function () { closeMenu(false); });
+          }
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mobileMenu && mobileMenu.classList.contains("is-open")) closeMenu(true);
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 680) closeMenu(false);
+        });
         var lastPage = currentPage();
         function onRoute() {
           var page = currentPage();
+          closeMenu(false);
           render();
           if (page !== lastPage) {
             window.scrollTo(0, 0);
