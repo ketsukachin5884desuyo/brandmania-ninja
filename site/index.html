@@ -288,6 +288,34 @@
       .b-sec-head .season { margin-left: auto; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .1em; white-space: nowrap; }
       @media (max-width: 560px) { .b-sec-head { flex-wrap: wrap; gap: 6px 14px; } .b-sec-head .season { margin-left: 0; } }
 
+      /* ---------- history accordion (collapsed by default) ---------- */
+      .history-toggle {
+        display: flex; align-items: center; gap: 18px; width: 100%;
+        background: transparent; border: 0; border-bottom: 1px solid var(--ink);
+        padding: 0 2px 12px; margin: 0; cursor: pointer; text-align: left;
+        font: inherit; color: var(--ink); -webkit-tap-highlight-color: transparent;
+      }
+      .history-toggle .en { font-family: "Cormorant Garamond", serif; letter-spacing: .34em; font-size: 13px; color: var(--gold-deep); font-weight: 600; white-space: nowrap; }
+      .history-toggle-title { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(21px, 3.4vw, 27px); letter-spacing: .05em; line-height: 1.4; }
+      .history-toggle-hint { font-size: 12px; color: var(--ink-soft); letter-spacing: .08em; white-space: nowrap; }
+      .history-toggle-icon {
+        margin-left: auto; flex: 0 0 auto; width: 38px; height: 38px; min-width: 38px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--gold-deep); color: var(--gold-deep);
+        font-family: "Zen Kaku Gothic New", sans-serif; font-size: 22px; font-weight: 400; line-height: 1;
+        transition: background .2s, color .2s;
+      }
+      .history-toggle:hover .history-toggle-icon, .history-toggle:focus-visible .history-toggle-icon { background: var(--gold-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .history-toggle:hover .history-toggle-icon, .history-toggle:focus-visible .history-toggle-icon { color: #171410; } }
+      .history-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+      .history-body { padding-top: 30px; }
+      .history-body[hidden] { display: none !important; }
+      @media (max-width: 560px) {
+        .history-toggle { flex-wrap: wrap; gap: 6px 14px; }
+        .history-toggle-hint { display: none; }
+        .history-toggle-icon { width: 36px; height: 36px; min-width: 36px; font-size: 20px; }
+      }
+
       .history-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; }
       .history-grid .prose p { margin: 0 0 16px; font-size: 15px; }
       .timeline { list-style: none; margin: 0; padding: 0; }
@@ -633,7 +661,10 @@
           </div>
 
           <section class="b-sec" id="herve-history">
-            <div class="b-sec-head"><span class="en">HISTORY</span><h2>ブランドの歴史</h2></div>
+            <button type="button" class="history-toggle" aria-expanded="false" aria-controls="herve-history-body" id="herve-history-btn">
+              <span class="en">HISTORY</span><span class="history-toggle-title">ブランドの歴史</span><span class="history-toggle-hint">タップで開く</span><span class="history-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="history-body" id="herve-history-body" role="region" aria-labelledby="herve-history-btn" hidden>
             <div class="history-grid">
               <div class="prose">
                 <p>
@@ -653,6 +684,7 @@
                 <li><span class="yr">—</span><span class="ev"><b>Made in Franceを堅持。</b>ほぼすべての製品をフランス国内の職人の手で生産。</span></li>
                 <li><span class="yr">2026</span><span class="ev"><b>創業50周年。</b>アニバーサリーモデルを順次発売。</span></li>
               </ul>
+            </div>
             </div>
           </section>
 
@@ -758,7 +790,10 @@
           </div>
 
           <section class="b-sec" id="bisonte-history">
-            <div class="b-sec-head"><span class="en">HISTORY</span><h2>ブランドの歴史</h2></div>
+            <button type="button" class="history-toggle" aria-expanded="false" aria-controls="bisonte-history-body" id="bisonte-history-btn">
+              <span class="en">HISTORY</span><span class="history-toggle-title">ブランドの歴史</span><span class="history-toggle-hint">タップで開く</span><span class="history-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="history-body" id="bisonte-history-body" role="region" aria-labelledby="bisonte-history-btn" hidden>
             <div class="history-grid">
               <div class="prose">
                 <p>
@@ -779,6 +814,7 @@
                 <li><span class="yr">2019</span><span class="ev"><b>日本のルックホールディングス傘下へ。</b>創業者の理念を継承しながら世界展開を加速。</span></li>
                 <li><span class="yr">2025</span><span class="ev"><b>創立55周年。</b>ヒストリカルアーカイブを初公開。</span></li>
               </ul>
+            </div>
             </div>
           </section>
 
@@ -883,7 +919,10 @@
           </div>
 
           <section class="b-sec" id="anteprima-history">
-            <div class="b-sec-head"><span class="en">HISTORY</span><h2>ブランドの歴史</h2></div>
+            <button type="button" class="history-toggle" aria-expanded="false" aria-controls="anteprima-history-body" id="anteprima-history-btn">
+              <span class="en">HISTORY</span><span class="history-toggle-title">ブランドの歴史</span><span class="history-toggle-hint">タップで開く</span><span class="history-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="history-body" id="anteprima-history-body" role="region" aria-labelledby="anteprima-history-btn" hidden>
             <div class="history-grid">
               <div class="prose">
                 <p>
@@ -903,6 +942,7 @@
                 <li><span class="yr">2002</span><span class="ev"><b>青山に旗艦店オープン。</b>日本での展開が本格化。</span></li>
                 <li><span class="yr">現在</span><span class="ev"><b>ワイヤーバッグは200以上のスタイル、50以上のカラー</b>に展開。バッグからウェアまでトータルに提案。</span></li>
               </ul>
+            </div>
             </div>
           </section>
 
@@ -1009,7 +1049,10 @@
           </div>
 
           <section class="b-sec" id="vranjes-history">
-            <div class="b-sec-head"><span class="en">HISTORY</span><h2>ブランドの歴史</h2></div>
+            <button type="button" class="history-toggle" aria-expanded="false" aria-controls="vranjes-history-body" id="vranjes-history-btn">
+              <span class="en">HISTORY</span><span class="history-toggle-title">ブランドの歴史</span><span class="history-toggle-hint">タップで開く</span><span class="history-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="history-body" id="vranjes-history-body" role="region" aria-labelledby="vranjes-history-btn" hidden>
             <div class="history-grid">
               <div class="prose">
                 <p>
@@ -1031,6 +1074,7 @@
                 <li><span class="yr">2024</span><span class="ev"><b>ロクシタン・グループに加入。</b>グローバルでは「Vranjes Firenze」へブランド表記を移行中。</span></li>
                 <li><span class="yr">2025</span><span class="ev"><b>新コレクション発表。</b>ユニセックスのオードパルファム「Firenze in Translation」（8種）を発表。</span></li>
               </ul>
+            </div>
             </div>
           </section>
 
@@ -1362,11 +1406,47 @@
         window.addEventListener("hashchange", onRoute);
         render();
 
+        /* ---------- history accordion ---------- */
+        function setHistoryOpen(btn, open) {
+          if (!btn) return;
+          var bodyId = btn.getAttribute("aria-controls");
+          var body = bodyId ? document.getElementById(bodyId) : null;
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          var icon = btn.querySelector(".history-toggle-icon");
+          if (icon) icon.textContent = open ? "−" : "+";
+          var hint = btn.querySelector(".history-toggle-hint");
+          if (hint) hint.textContent = open ? "タップで閉じる" : "タップで開く";
+          if (body) {
+            if (open) { body.removeAttribute("hidden"); } else { body.setAttribute("hidden", ""); }
+          }
+        }
+        function openHistorySection(section) {
+          if (!section) return;
+          var btn = section.querySelector(".history-toggle");
+          if (btn && btn.getAttribute("aria-expanded") !== "true") setHistoryOpen(btn, true);
+        }
+        var historyBtns = document.querySelectorAll(".history-toggle");
+        for (var h = 0; h < historyBtns.length; h++) {
+          historyBtns[h].addEventListener("click", function () {
+            var isOpen = this.getAttribute("aria-expanded") === "true";
+            setHistoryOpen(this, !isOpen);
+          });
+        }
+
         var scrollBtns = document.querySelectorAll("[data-scroll]");
         for (var k = 0; k < scrollBtns.length; k++) {
           scrollBtns[k].addEventListener("click", function () {
             var el = document.getElementById(this.getAttribute("data-scroll"));
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (el) {
+              if (el.querySelector && el.querySelector(".history-toggle")) {
+                openHistorySection(el);
+                requestAnimationFrame(function () {
+                  el.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+              } else {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }
           });
         }
       })();
