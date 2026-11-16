@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Deploy site to Ninja FTP
         run: |
-          curl --ftp-pasv --disable-epsv --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" -T site/index.html "ftp://${{ secrets.FTP_SERVER }}/index.html"
-          curl --ftp-pasv --disable-epsv --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" -T site/sitemap.xml "ftp://${{ secrets.FTP_SERVER }}/sitemap.xml"
-          curl --ftp-pasv --disable-epsv --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" -T site/robots.txt "ftp://${{ secrets.FTP_SERVER }}/robots.txt"
+          cd site
+          for f in $(find . -type f); do
+            f="${f#./}"
+            curl --ftp-pasv --disable-epsv --ftp-create-dirs --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" -T "$f" "ftp://${{ secrets.FTP_SERVER }}/$f"
+          done
