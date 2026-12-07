@@ -388,6 +388,42 @@
       .next-brand a { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; }
       .next-brand a:hover { color: var(--gold-deep); }
 
+      /* ---------- about / faq / search ---------- */
+      .prose p { font-size: 15px; margin: 0 0 16px; }
+      .prose p:last-child { margin-bottom: 0; }
+      .about-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+      .about-table th, .about-table td { padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 14.5px; text-align: left; vertical-align: top; }
+      .about-table tr:last-child th, .about-table tr:last-child td { border-bottom: 0; }
+      .about-table th { width: 190px; background: var(--surface2); font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+      .about-table td { color: var(--ink-soft); }
+      @media (max-width: 640px) {
+        .about-table th, .about-table td { display: block; width: auto; }
+        .about-table th { border-bottom: 0; padding-bottom: 4px; }
+        .about-table td { padding-top: 0; }
+      }
+      .qa { padding: 24px 0; border-bottom: 1px solid var(--line); }
+      .qa:first-of-type { padding-top: 4px; }
+      .qa:last-child { border-bottom: 0; }
+      .qa h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18px; line-height: 1.6; margin: 0 0 8px; }
+      .qa .qmark { font-family: "Cormorant Garamond", serif; font-weight: 600; color: var(--gold-deep); margin-right: 10px; letter-spacing: .06em; }
+      .qa p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+      .search-box { max-width: 640px; margin: 44px auto 0; text-align: center; }
+      .search-box input {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); padding: 14px 18px;
+      }
+      .search-box input:focus { outline: 2px solid var(--gold); outline-offset: 2px; border-color: var(--gold); }
+      .search-count { font-size: 13px; color: var(--ink-soft); letter-spacing: .1em; margin: 14px 0 0; }
+      .search-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+      .search-list li { padding: 22px 4px; border-bottom: 1px solid var(--line); }
+      .search-list li[hidden] { display: none; }
+      .search-list a { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18.5px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+      .search-list a:hover { color: var(--gold-deep); text-decoration: underline; }
+      .search-list p { font-size: 13.5px; color: var(--ink-soft); margin: 6px 0 0; }
+      .search-list .surl { display: inline-block; font-size: 12px; color: var(--gold-deep); letter-spacing: .05em; margin-top: 6px; }
+      .search-empty { display: none; text-align: center; font-size: 14.5px; color: var(--ink-soft); padding: 36px 0 6px; margin: 0; }
+      .search-empty.show { display: block; }
+
       footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 40px 0 48px; }
       footer .f-top { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: flex-start; }
       footer .fw-l { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .3em; font-size: 17px; }
@@ -399,27 +435,6 @@
       footer .fine p { margin: 0; }
 
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    
-      /* --- about / faq / search (added 2026-12-05) --- */
-      .about-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-      .about-table th, .about-table td { border-bottom: 1px solid var(--line); padding: 14px 10px; font-size: 14.5px; text-align: left; vertical-align: top; line-height: 1.8; }
-      .about-table th { width: 180px; font-family: "Shippori Mincho B1", serif; font-weight: 800; white-space: nowrap; }
-      .qa { border-bottom: 1px solid var(--line); padding: 26px 0; }
-      .qa:first-of-type { padding-top: 6px; }
-      .qa h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18px; margin: 0 0 10px; line-height: 1.6; }
-      .qa h3 .qmark { color: var(--gold-deep); margin-right: 10px; font-family: "Cormorant Garamond", serif; letter-spacing: .05em; }
-      .qa p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.9; }
-      .qa p a, .prose p a { color: var(--gold-deep); }
-      .search-box { margin-top: 10px; }
-      .search-box input { width: 100%; box-sizing: border-box; padding: 14px 16px; font-size: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 2px; }
-      .search-count { font-size: 12.5px; color: var(--ink-soft); margin-top: 12px; letter-spacing: .04em; }
-      .search-list { list-style: none; margin: 26px 0 0; padding: 0; }
-      .search-list li { border-bottom: 1px solid var(--line); padding: 18px 0; }
-      .search-list a { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 17.5px; color: var(--ink); text-decoration: none; line-height: 1.55; }
-      .search-list a:hover { color: var(--gold-deep); }
-      .search-list p { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
-      .search-list .surl { font-size: 12px; color: var(--gold-deep); letter-spacing: .03em; }
-      .search-empty { display: none; font-size: 14px; color: var(--ink-soft); padding: 22px 0; }
     </style>
   </head>
   <body>
@@ -432,7 +447,7 @@
         <nav class="topnav" aria-label="メインナビゲーション">
           <a href="/">トップ</a>
           <a href="/herve-chapelier/">エルベシャプリエ</a>
-          <a href="/il-bisonte/">イル ビゾンテ</a>
+          <a href="/il-bisonte/">イルビゾンテ</a>
           <a href="/anteprima/">アンテプリマ</a>
           <a href="/dr-vranjes/">ドットール・ヴラニエス</a>
           <a href="/4c/">4℃</a>
@@ -455,7 +470,7 @@
         <div class="wrap mobile-menu-in">
           <a href="/">トップ<span class="mm-en">TOP</span></a>
           <a href="/herve-chapelier/">エルベシャプリエ<span class="mm-en">HERVÉ CHAPELIER</span></a>
-          <a href="/il-bisonte/">イル ビゾンテ<span class="mm-en">IL BISONTE</span></a>
+          <a href="/il-bisonte/">イルビゾンテ<span class="mm-en">IL BISONTE</span></a>
           <a href="/anteprima/">アンテプリマ<span class="mm-en">ANTEPRIMA</span></a>
           <a href="/dr-vranjes/">ドットール・ヴラニエス<span class="mm-en">DR. VRANJES</span></a>
           <a href="/4c/">4℃<span class="mm-en">4℃ YONDOSHI</span></a>
@@ -466,9 +481,7 @@
           <a href="/starjewelry/">スタージュエリー<span class="mm-en">STAR JEWELRY</span></a>
           <a href="/features/">特集一覧<span class="mm-en">FEATURE ARCHIVE</span></a>
           <a href="/features/christmas-2026/">クリスマス特集 2026<span class="mm-en">CHRISTMAS 2026</span></a>
-          <a href="/search/">サイト内検索<span class="mm-en">SEARCH</span></a>
-          <a href="/faq/">よくある質問<span class="mm-en">FAQ</span></a>
-          <a href="/about/">運営者情報<span class="mm-en">ABOUT</span></a>
+          <a href="/search/">検索<span class="mm-en">SEARCH</span></a>
         </div>
       </nav>
     </header>
@@ -681,7 +694,7 @@
                 </div>
               </article>
             </div>
-            <p class="price-note">※ 価格は掲載時点の税込価格です。最新の価格・在庫はリンク先でご確認ください。</p>
+            <p class="price-note">※ 価格は2026年11月23日時点の税込価格です。最新の価格・在庫はリンク先でご確認ください。</p>
             <div class="official">
               <a class="btn" href="https://www.furla.com/jp/ja/" target="_blank" rel="noopener">フルラ 公式サイト →</a>
             </div>
@@ -707,7 +720,7 @@
           <nav aria-label="フッターナビゲーション">
             <a href="/">トップ</a>
             <a href="/herve-chapelier/">エルベシャプリエ</a>
-            <a href="/il-bisonte/">イル ビゾンテ</a>
+            <a href="/il-bisonte/">イルビゾンテ</a>
             <a href="/anteprima/">アンテプリマ</a>
             <a href="/dr-vranjes/">ドットール・ヴラニエス</a>
             <a href="/4c/">4℃</a>
@@ -727,7 +740,6 @@
         <div class="fine">
           <p>ブランドマニア（bland.xxxxxxxx.jp）─ 2006年開設のブランド専門サイト。掲載のブランド情報は各ブランド公式発表・報道をもとに編集しています（2026年11月時点）。</p>
           <p>当サイトにはアフィリエイトリンクが含まれます。商品画像は販売ページ等の掲載写真です。実際の色・仕様は販売ページでご確認ください。</p>
-          <p>運営：ブランドマニア ─ 運営者情報とお問い合わせについては<a href="/about/">運営者情報</a>のページをご覧ください。よくあるご質問は<a href="/faq/">FAQ</a>にまとめています。</p>
         </div>
       </div>
     </footer>
@@ -791,6 +803,36 @@
             var isOpen = this.getAttribute("aria-expanded") === "true";
             setHistoryOpen(this, !isOpen);
           });
+        }
+
+        /* ---------- site search ---------- */
+        var searchInput = document.getElementById("site-search-input");
+        var searchIndex = document.getElementById("search-index");
+        var searchCount = document.getElementById("search-count");
+        var searchEmpty = document.getElementById("search-empty");
+        function runSearch() {
+          if (!searchInput || !searchIndex) return;
+          var terms = searchInput.value.replace(/　/g, " ").toLowerCase().split(/\s+/).filter(function (t) { return t !== ""; });
+          var items = searchIndex.querySelectorAll("li[data-k]");
+          var shown = 0;
+          for (var s = 0; s < items.length; s++) {
+            var hay = (items[s].getAttribute("data-k") + " " + items[s].textContent).toLowerCase();
+            var match = true;
+            for (var t = 0; t < terms.length; t++) {
+              if (hay.indexOf(terms[t]) === -1) { match = false; break; }
+            }
+            if (match) { items[s].removeAttribute("hidden"); shown++; } else { items[s].setAttribute("hidden", ""); }
+          }
+          if (searchCount) {
+            searchCount.textContent = terms.length === 0 ? "全" + items.length + "ページ" : shown + "ページが見つかりました";
+          }
+          if (searchEmpty) {
+            if (shown === 0) { searchEmpty.classList.add("show"); } else { searchEmpty.classList.remove("show"); }
+          }
+        }
+        if (searchInput) {
+          searchInput.addEventListener("input", runSearch);
+          runSearch();
         }
 
         var scrollBtns = document.querySelectorAll("[data-scroll]");
