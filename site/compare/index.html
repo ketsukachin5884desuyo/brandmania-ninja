@@ -462,6 +462,9 @@
       .cmp-card h2 { margin: 8px 0 6px; font-size: clamp(21px, 3.4vw, 27px); }
       .cmp-card p { margin: 0 auto 14px; max-width: 640px; font-size: 14px; color: var(--ink-soft); }
       .cmp-card .btn { display: inline-block; }
+      /* first-view CTA (Gemini 2026-12-11) */
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 26px 0 6px; }
+      .hero-cta .btn-primary { background: var(--ink); color: var(--bg); }
     </style>
   <style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#22304f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
   <body>
@@ -528,6 +531,7 @@
             <p class="lead">ブランドマニアで紹介している11ブランドを、価格帯・代表アイテム・贈り相手の目安・創業年・発祥国で横並びにしました。ブランド名から各ブランドのページへ進めます。</p>
           </div>
           <section class="b-sec">
+            <div class="b-sec-head"><span class="en">COMPARISON TABLE</span><h2>価格帯・代表アイテム・贈り相手で比べる</h2></div>
             <div class="cmp-scroll">
             <table class="cmp-table">
               <thead><tr><th scope="col">ブランド</th><th scope="col">価格帯</th><th scope="col">代表アイテム</th><th scope="col">向いている贈り相手・場面</th><th scope="col">創業年</th><th scope="col">発祥国</th></tr></thead>
