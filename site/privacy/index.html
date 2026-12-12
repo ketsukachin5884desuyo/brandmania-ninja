@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>プライバシーポリシー PRIVACY｜BRAND MANIA</title>
+    <meta name="description" content="ブランドマニアにおける個人情報の取り扱い（アクセス解析・広告・お問い合わせ）についてご案内します。" />
+    <link rel="canonical" href="https://bland.xxxxxxxx.jp/privacy/" />
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e5896a48bd604f49bb198948c1f61750"}'></script><!-- End Cloudflare Web Analytics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, a.btn, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f6f1e7;
+        --surface: #fffdf7;
+        --surface2: #efe8d8;
+        --ink: #1b1811;
+        --ink-soft: #5f5747;
+        --line: #ddd2ba;
+        --gold: #96762a;
+        --gold-deep: #7c5f1e;
+        --navy: #22304f;
+        --tan: #96622a;
+        --rose: #96606f;
+        --shadow: 0 24px 50px rgba(27,24,17,.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131109;
+          --surface: #1e1b12;
+          --surface2: #28231a;
+          --ink: #f0e9d8;
+          --ink-soft: #bcb198;
+          --line: #3d3626;
+          --gold: #c9a856;
+          --gold-deep: #c9a856;
+          --navy: #93a7d4;
+          --tan: #d29c5c;
+          --rose: #d69cae;
+          --shadow: 0 24px 50px rgba(0,0,0,.5);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+        line-height: 1.9;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--gold-deep); }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+      .latin { font-family: "Cormorant Garamond", "Shippori Mincho B1", serif; }
+      .view { display: none; }
+      .view.active { display: block; }
+      section[id], div[id] { scroll-margin-top: 96px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 30;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; }
+      .wordmark { text-decoration: none; color: var(--ink); line-height: 1.15; }
+      .wordmark .wm-l { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .3em; font-size: 19px; display: block; }
+      .wordmark .wm-j { font-size: 10px; letter-spacing: .42em; color: var(--ink-soft); font-weight: 700; display: block; margin-top: 2px; }
+      .topnav { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+      .topnav a {
+        color: var(--ink-soft); text-decoration: none; font-size: 12.5px; font-weight: 700; letter-spacing: .08em;
+        padding: 8px 11px; display: inline-flex; align-items: center; border-bottom: 2px solid transparent;
+      }
+      .topnav a:hover { color: var(--ink); }
+      .topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--gold); }
+
+      /* ---------- hamburger (mobile) ---------- */
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      .hamburger {
+        display: none; appearance: none; cursor: pointer; background: transparent; border: 1px solid var(--line);
+        width: 44px; height: 44px; min-height: 44px; padding: 0; flex: 0 0 auto;
+        flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      }
+      .hamburger span.bar { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .22s ease, opacity .18s ease, background .2s; }
+      .hamburger:hover { border-color: var(--gold); }
+      .hamburger:hover span.bar { background: var(--gold-deep); }
+      .hamburger.is-open span.bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.is-open span.bar:nth-child(2) { opacity: 0; }
+      .hamburger.is-open span.bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu { display: none; border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 18px 30px rgba(27,24,17,.08); }
+      .mobile-menu.is-open { display: block; }
+      .mobile-menu-in { display: flex; flex-direction: column; padding-top: 6px; padding-bottom: 10px; }
+      .mobile-menu a {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 700; letter-spacing: .08em;
+        padding: 13px 2px; border-bottom: 1px solid var(--line); min-height: 48px;
+      }
+      .mobile-menu a:last-child { border-bottom: 0; }
+      .mobile-menu a .mm-en { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .22em; font-size: 11.5px; color: var(--ink-soft); }
+      .mobile-menu a:hover { color: var(--gold-deep); }
+      .mobile-menu a[aria-current="page"] { color: var(--gold-deep); }
+      .mobile-menu a[aria-current="page"] .mm-en { color: var(--gold-deep); }
+      @media (max-width: 680px) {
+        .topbar-in { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; }
+        .wordmark { text-align: left; }
+        .topnav { display: none; }
+        .hamburger { display: inline-flex; }
+      }
+      @media (min-width: 681px) {
+        .mobile-menu { display: none !important; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hamburger span.bar { transition: none; }
+      }
+
+      /* ---------- home hero ---------- */
+      .hero { text-align: center; padding: 74px 0 0; }
+      .hero .est { font-family: "Cormorant Garamond", serif; letter-spacing: .5em; font-size: 13px; color: var(--gold-deep); font-weight: 600; text-indent: .5em; }
+      .hero h1 {
+        font-family: "Shippori Mincho B1", serif; font-weight: 800;
+        font-size: clamp(30px, 5.6vw, 52px); line-height: 1.45; margin: 22px 0 0; letter-spacing: .04em;
+      }
+      .hero .lead { max-width: 620px; margin: 22px auto 0; color: var(--ink-soft); font-size: 15px; }
+      .hero figure { margin: 46px 0 0; border: 1px solid var(--line); background: #f5efe1; box-shadow: var(--shadow); }
+      .hero figure img { width: 100%; }
+      .hero figcaption { font-size: 11.5px; color: var(--ink-soft); letter-spacing: .08em; padding: 10px 14px; text-align: right; background: var(--surface); }
+
+      /* ---------- section heads ---------- */
+      section.blk { padding: 84px 0 0; }
+      .sec-head { text-align: center; margin-bottom: 44px; }
+      .sec-head .en { font-family: "Cormorant Garamond", serif; letter-spacing: .5em; text-indent: .5em; font-size: 13px; color: var(--gold-deep); font-weight: 600; display: block; }
+      .sec-head h2 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(24px, 4vw, 34px); margin: 10px 0 0; letter-spacing: .05em; }
+      .sec-head .rule { width: 46px; height: 1px; background: var(--gold); margin: 18px auto 0; }
+
+      /* ---------- maisons (home brand entries) ---------- */
+      .maison {
+        display: grid; grid-template-columns: 1.08fr 1fr; margin-bottom: 30px;
+        background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .maison figure { margin: 0; background: #f5efe1; }
+      .maison figure img { width: 100%; height: 100%; object-fit: cover; }
+      .maison .body { padding: 42px 40px 36px; display: flex; flex-direction: column; }
+      .maison .meta { font-family: "Cormorant Garamond", serif; letter-spacing: .34em; font-size: 12px; color: var(--gold-deep); font-weight: 600; }
+      .maison h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(25px, 3.6vw, 34px); margin: 8px 0 0; line-height: 1.3; }
+      .maison .latin-name { font-family: "Cormorant Garamond", serif; font-size: 19px; letter-spacing: .18em; color: var(--ink-soft); margin-top: 2px; }
+      .maison p { font-size: 14.5px; color: var(--ink-soft); margin: 16px 0 0; }
+      .maison .points { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 7px; }
+      .maison .points li { font-size: 13.5px; padding-left: 20px; position: relative; }
+      .maison .points li::before { content: ""; position: absolute; left: 0; top: .68em; width: 10px; height: 1.5px; background: var(--gold); }
+      .maison .go { margin-top: auto; padding-top: 26px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        border: 1px solid var(--ink); color: var(--ink); background: transparent;
+        text-decoration: none; font-weight: 700; font-size: 13.5px; letter-spacing: .1em; padding: 11px 24px;
+        transition: background .2s, color .2s;
+      }
+      .btn:hover { background: var(--ink); color: var(--bg); }
+      .btn.gold { border-color: var(--gold-deep); color: var(--gold-deep); }
+      .btn.gold:hover { background: var(--gold-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.gold:hover { color: #171410; } }
+      @media (max-width: 780px) {
+        .maison { grid-template-columns: 1fr; }
+        .maison figure img { aspect-ratio: 16/10; }
+        .maison .body { padding: 28px 24px 26px; }
+      }
+
+      /* ---------- home news digest ---------- */
+      .digest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .digest article { border-top: 2px solid var(--ink); padding-top: 18px; }
+      .digest .d-brand { font-family: "Cormorant Garamond", serif; letter-spacing: .26em; font-size: 12px; font-weight: 600; color: var(--gold-deep); }
+      .digest time { display: block; font-size: 12px; color: var(--ink-soft); letter-spacing: .1em; margin-top: 6px; }
+      .digest h3 { font-family: "Shippori Mincho B1", serif; font-size: 18px; font-weight: 800; line-height: 1.55; margin: 8px 0 8px; }
+      .digest p { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 12px; }
+      .digest a.more { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+      .digest a.more:hover { text-decoration: underline; }
+      @media (max-width: 780px) { .digest { grid-template-columns: 1fr; } }
+
+      /* ---------- seasonal feature (home) ---------- */
+      .season { border: 1px solid var(--gold); background: var(--surface); box-shadow: var(--shadow); }
+      .season-top { text-align: center; padding: 46px 34px 0; }
+      .season-top .s-en { font-family: "Cormorant Garamond", serif; letter-spacing: .5em; text-indent: .5em; font-size: 13px; color: var(--gold-deep); font-weight: 600; display: block; }
+      .season-top h2 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(26px, 4.4vw, 38px); margin: 12px 0 0; letter-spacing: .05em; line-height: 1.4; }
+      .season-top .s-sub { font-size: 13px; letter-spacing: .3em; color: var(--ink-soft); font-weight: 700; margin-top: 8px; }
+      .season-top .s-lead { max-width: 680px; margin: 18px auto 0; font-size: 14.5px; color: var(--ink-soft); text-align: left; }
+      @media (min-width: 700px) { .season-top .s-lead { text-align: center; } }
+      .season figure { margin: 34px 34px 0; border: 1px solid var(--line); background: #f5efe1; }
+      .season figure img { width: 100%; }
+      @media (max-width: 640px) { .season-top { padding: 34px 22px 0; } .season figure { margin: 26px 22px 0; } }
+      .gift-cols { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; border-top: 1px solid var(--line); }
+      .gift-col { padding: 32px 34px 36px; }
+      .gift-col + .gift-col { border-left: 1px solid var(--line); }
+      .gift-col .gc-en { font-family: "Cormorant Garamond", serif; letter-spacing: .3em; font-size: 12px; color: var(--gold-deep); font-weight: 600; }
+      .gift-col h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 21px; margin: 6px 0 4px; }
+      .gift-col .gc-note { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 8px; }
+      .gift { padding: 18px 0; border-bottom: 1px solid var(--line); }
+      .gift:last-of-type { border-bottom: 0; }
+      .gift .g-brand { font-family: "Cormorant Garamond", serif; letter-spacing: .22em; font-size: 11.5px; font-weight: 600; color: var(--gold-deep); }
+      .gift h4 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 16.5px; line-height: 1.55; margin: 5px 0 0; }
+      .gift p { font-size: 13px; color: var(--ink-soft); margin: 7px 0 0; }
+      .gift .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 12px; }
+      .gift .price { font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 600; }
+      .gift .price small { font-family: "Zen Kaku Gothic New", sans-serif; font-size: 11px; color: var(--ink-soft); margin-left: 5px; }
+      .gift .g-shop { font-size: 11.5px; color: var(--ink-soft); margin-top: 7px; }
+      @media (max-width: 780px) {
+        .gift-cols { grid-template-columns: 1fr; }
+        .gift-col { padding: 26px 22px 28px; }
+        .gift-col + .gift-col { border-left: 0; border-top: 1px solid var(--line); }
+      }
+      .season .price-note { padding: 0 34px 34px; margin-top: 4px; }
+      @media (max-width: 640px) { .season .price-note { padding: 0 22px 26px; } }
+
+      /* ---------- christmas banner (home) ---------- */
+      .xmas-banner { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--gold); background: var(--surface); box-shadow: var(--shadow); }
+      .xmas-banner figure { margin: 0; background: #f5efe1; }
+      .xmas-banner figure img { width: 100%; }
+      .xmas-banner .xb-body { text-align: center; padding: 34px 30px 38px; }
+      .xmas-banner .xb-en { font-family: "Cormorant Garamond", serif; letter-spacing: .5em; text-indent: .5em; font-size: 13px; color: var(--gold-deep); font-weight: 600; display: block; }
+      .xmas-banner h2 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 12px 0 0; letter-spacing: .05em; line-height: 1.4; }
+      .xmas-banner .xb-sub { font-size: 13px; letter-spacing: .3em; color: var(--ink-soft); font-weight: 700; margin-top: 8px; }
+      .xmas-banner .xb-lead { max-width: 640px; margin: 16px auto 0; font-size: 14.5px; color: var(--ink-soft); }
+      .xmas-banner .xb-cta {
+        display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+        border: 1px solid var(--gold-deep); color: var(--gold-deep);
+        font-weight: 700; font-size: 14px; letter-spacing: .1em; padding: 13px 30px;
+        transition: background .2s, color .2s;
+      }
+      .xmas-banner:hover .xb-cta, .xmas-banner:focus-visible .xb-cta { background: var(--gold-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .xmas-banner:hover .xb-cta, .xmas-banner:focus-visible .xb-cta { color: #171410; } }
+      @media (max-width: 640px) { .xmas-banner .xb-body { padding: 28px 20px 30px; } }
+
+      /* ---------- christmas special page ---------- */
+      .items.two { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 860px) { .items.two { grid-template-columns: 1fr; } }
+      .item .g-brand { font-family: "Cormorant Garamond", serif; letter-spacing: .22em; font-size: 11.5px; font-weight: 600; color: var(--gold-deep); }
+      .item .price.check { font-family: "Zen Kaku Gothic New", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .06em; }
+      .year-cal { margin-top: 40px; }
+      .year-cal .yc-head { display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+      .year-cal .yc-head .en { font-family: "Cormorant Garamond", serif; letter-spacing: .34em; font-size: 13px; color: var(--gold-deep); font-weight: 600; white-space: nowrap; }
+      .year-cal .yc-head h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(19px, 3vw, 24px); margin: 0; }
+      .year-cal .yc-lead { font-size: 13.5px; color: var(--ink-soft); margin: 14px 0 18px; }
+      .cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+      .cal-grid .cal { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 16px 14px; background: var(--surface); }
+      .cal-grid .cal.now { box-shadow: inset 0 0 0 2px var(--gold); }
+      .cal .cal-m { font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 600; color: var(--gold-deep); letter-spacing: .08em; }
+      .cal .cal-m small { font-family: "Zen Kaku Gothic New", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; margin-left: 7px; }
+      .cal h4 { font-family: "Shippori Mincho B1", serif; font-size: 15px; font-weight: 800; margin: 5px 0 4px; line-height: 1.5; }
+      .cal p { font-size: 12px; color: var(--ink-soft); margin: 0; line-height: 1.75; }
+      @media (max-width: 900px) { .cal-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 600px) { .cal-grid { grid-template-columns: repeat(2, 1fr); } }
+
+      /* ---------- features archive ---------- */
+      .archive-card {
+        display: grid; grid-template-columns: 1.05fr 1fr;
+        background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+        text-decoration: none; color: var(--ink);
+      }
+      .archive-card figure { margin: 0; background: #f5efe1; }
+      .archive-card figure img { width: 100%; height: 100%; object-fit: cover; }
+      .archive-card .ac-body { padding: 36px 36px 32px; display: flex; flex-direction: column; }
+      .archive-card .ac-meta { font-family: "Cormorant Garamond", serif; letter-spacing: .3em; font-size: 12px; color: var(--gold-deep); font-weight: 600; }
+      .archive-card h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); margin: 8px 0 0; line-height: 1.35; }
+      .archive-card .ac-sub { font-size: 12.5px; letter-spacing: .18em; color: var(--ink-soft); font-weight: 700; margin-top: 6px; }
+      .archive-card p { font-size: 14px; color: var(--ink-soft); margin: 14px 0 0; }
+      .archive-card .ac-brands { font-size: 12px; color: var(--ink-soft); letter-spacing: .04em; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+      .archive-card .ac-go { margin-top: auto; padding-top: 22px; }
+      @media (max-width: 780px) {
+        .archive-card { grid-template-columns: 1fr; }
+        .archive-card .ac-body { padding: 26px 22px 26px; }
+      }
+      .policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .policy-box { background: var(--surface); border: 1px solid var(--line); padding: 30px 28px 28px; }
+      .policy-box .p-en { font-family: "Cormorant Garamond", serif; letter-spacing: .3em; font-size: 12px; color: var(--gold-deep); font-weight: 600; }
+      .policy-box h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 20px; margin: 8px 0 0; line-height: 1.5; }
+      .policy-box p { font-size: 13.5px; color: var(--ink-soft); margin: 10px 0 0; }
+      .policy-box .p-names { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 12px; letter-spacing: .04em; line-height: 1.9; }
+      @media (max-width: 780px) { .policy-grid { grid-template-columns: 1fr; } }
+      .archive-note { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: 26px; letter-spacing: .04em; }
+
+      /* ---------- about ---------- */
+      .about { border: 1px solid var(--line); background: var(--surface); padding: 44px 40px; text-align: center; }
+      .about .latin { font-size: 15px; letter-spacing: .4em; color: var(--gold-deep); font-weight: 600; }
+      .about p { max-width: 640px; margin: 16px auto 0; font-size: 14.5px; color: var(--ink-soft); }
+      @media (max-width: 640px) { .about { padding: 32px 22px; } }
+
+
+      /* ---------- brand pages ---------- */
+      .crumb { padding: 30px 0 0; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .06em; }
+      .crumb a { color: var(--ink-soft); text-decoration: none; font-weight: 700; }
+      .crumb a:hover { color: var(--ink); text-decoration: underline; }
+      .b-hero { text-align: center; padding: 26px 0 0; }
+      .b-hero .meta { font-family: "Cormorant Garamond", serif; letter-spacing: .44em; text-indent: .44em; font-size: 12.5px; color: var(--gold-deep); font-weight: 600; }
+      .b-hero .latin-name { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(38px, 7.4vw, 68px); letter-spacing: .1em; line-height: 1.15; margin: 14px 0 0; }
+      .b-hero h1 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(21px, 3.6vw, 28px); letter-spacing: .22em; margin: 8px 0 0; }
+      .b-hero .lead { max-width: 640px; margin: 20px auto 0; color: var(--ink-soft); font-size: 15px; text-align: left; }
+      @media (min-width: 700px) { .b-hero .lead { text-align: center; } }
+      .b-hero figure { margin: 40px 0 0; border: 1px solid var(--line); background: #f5efe1; box-shadow: var(--shadow); }
+      .b-hero figure img { width: 100%; }
+      .subnav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 34px; }
+      .subnav button {
+        appearance: none; cursor: pointer; background: transparent; color: var(--ink);
+        border: 1px solid var(--line); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .12em;
+        padding: 8px 20px; border-radius: 999px;
+      }
+      .subnav button:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+      .b-sec { padding: 70px 0 0; }
+      .b-sec-head { display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; margin-bottom: 30px; }
+      .b-sec-head .en { font-family: "Cormorant Garamond", serif; letter-spacing: .34em; font-size: 13px; color: var(--gold-deep); font-weight: 600; white-space: nowrap; }
+      .b-sec-head h2 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(21px, 3.4vw, 27px); margin: 0; letter-spacing: .05em; }
+      .b-sec-head .season { margin-left: auto; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .1em; white-space: nowrap; }
+      @media (max-width: 560px) { .b-sec-head { flex-wrap: wrap; gap: 6px 14px; } .b-sec-head .season { margin-left: 0; } }
+
+      /* ---------- history accordion (collapsed by default) ---------- */
+      .history-toggle {
+        display: flex; align-items: center; gap: 18px; width: 100%;
+        background: transparent; border: 0; border-bottom: 1px solid var(--ink);
+        padding: 0 2px 12px; margin: 0; cursor: pointer; text-align: left;
+        font: inherit; color: var(--ink); -webkit-tap-highlight-color: transparent;
+      }
+      .history-toggle .en { font-family: "Cormorant Garamond", serif; letter-spacing: .34em; font-size: 13px; color: var(--gold-deep); font-weight: 600; white-space: nowrap; }
+      .history-toggle-title { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: clamp(21px, 3.4vw, 27px); letter-spacing: .05em; line-height: 1.4; }
+      .history-toggle-hint { font-size: 12px; color: var(--ink-soft); letter-spacing: .08em; white-space: nowrap; }
+      .history-toggle-icon {
+        margin-left: auto; flex: 0 0 auto; width: 38px; height: 38px; min-width: 38px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--gold-deep); color: var(--gold-deep);
+        font-family: "Zen Kaku Gothic New", sans-serif; font-size: 22px; font-weight: 400; line-height: 1;
+        transition: background .2s, color .2s;
+      }
+      .history-toggle:hover .history-toggle-icon, .history-toggle:focus-visible .history-toggle-icon { background: var(--gold-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .history-toggle:hover .history-toggle-icon, .history-toggle:focus-visible .history-toggle-icon { color: #171410; } }
+      .history-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+      .history-body { padding-top: 30px; }
+      .history-body[hidden] { display: none !important; }
+      @media (max-width: 560px) {
+        .history-toggle { flex-wrap: wrap; gap: 6px 14px; }
+        .history-toggle-hint { display: none; }
+        .history-toggle-icon { width: 36px; height: 36px; min-width: 36px; font-size: 20px; }
+      }
+
+      .history-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; }
+      .history-grid .prose p { margin: 0 0 16px; font-size: 15px; }
+      .timeline { list-style: none; margin: 0; padding: 0; }
+      .timeline li { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .timeline li:first-child { padding-top: 2px; }
+      .timeline .yr { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 19px; color: var(--gold-deep); letter-spacing: .06em; line-height: 1.4; }
+      .timeline .ev { font-size: 13.5px; color: var(--ink-soft); }
+      .timeline .ev b { color: var(--ink); }
+      @media (max-width: 780px) { .history-grid { grid-template-columns: 1fr; gap: 26px; } }
+
+      .news-list { display: grid; gap: 0; }
+      .news-item { display: grid; grid-template-columns: 128px 1fr; gap: 22px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+      .news-item:first-child { padding-top: 4px; }
+      .news-item time { font-family: "Cormorant Garamond", serif; font-size: 17px; font-weight: 600; letter-spacing: .08em; color: var(--gold-deep); padding-top: 3px; }
+      .news-item h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18.5px; margin: 0 0 8px; line-height: 1.55; }
+      .news-item p { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); }
+      .news-item .src { font-size: 12px; color: var(--ink-soft); }
+      .news-item .src a { color: var(--ink-soft); }
+      @media (max-width: 620px) { .news-item { grid-template-columns: 1fr; gap: 4px; } }
+
+      .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .item { background: var(--surface); border: 1px solid var(--line); padding: 28px 24px 26px; display: flex; flex-direction: column; }
+      .item figure { margin: -28px -24px 20px; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border-bottom: 1px solid var(--line); }
+      .item figure img { width: 100%; height: 100%; object-fit: cover; }
+      .item .no { font-family: "Cormorant Garamond", serif; letter-spacing: .3em; font-size: 11.5px; color: var(--gold-deep); font-weight: 600; }
+      .item h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 19px; line-height: 1.5; margin: 10px 0 2px; }
+      .item .code { font-family: "Cormorant Garamond", serif; letter-spacing: .14em; font-size: 13.5px; color: var(--ink-soft); }
+      .item p { font-size: 13.5px; color: var(--ink-soft); margin: 12px 0 0; }
+      .item .price { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 600; margin-top: 16px; }
+      .item .price .was { font-size: 15px; color: var(--ink-soft); text-decoration: line-through; margin-right: 10px; }
+      .item .price .off { font-family: "Zen Kaku Gothic New", sans-serif; font-size: 11px; font-weight: 700; color: var(--rose); letter-spacing: .06em; margin-left: 8px; }
+      .item .price small { font-family: "Zen Kaku Gothic New", sans-serif; font-size: 11px; color: var(--ink-soft); margin-left: 6px; letter-spacing: .05em; }
+      .item .buy { margin-top: auto; padding-top: 20px; }
+      .item .shop { font-size: 11.5px; color: var(--ink-soft); margin-top: 9px; letter-spacing: .04em; }
+      @media (max-width: 860px) { .items { grid-template-columns: 1fr; } }
+      .price-note { font-size: 12px; color: var(--ink-soft); margin-top: 16px; }
+
+      .official { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+      .next-brand { margin-top: 84px; border-top: 1px solid var(--ink); padding: 30px 0 6px; display: flex; flex-wrap: wrap; gap: 12px 34px; align-items: baseline; justify-content: space-between; }
+      .next-brand .nb-label { font-family: "Cormorant Garamond", serif; letter-spacing: .34em; font-size: 12px; color: var(--gold-deep); font-weight: 600; }
+      .next-brand a { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; }
+      .next-brand a:hover { color: var(--gold-deep); }
+
+      /* ---------- about / faq / search ---------- */
+      .prose p { font-size: 15px; margin: 0 0 16px; }
+      .prose p:last-child { margin-bottom: 0; }
+      .about-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+      .about-table th, .about-table td { padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 14.5px; text-align: left; vertical-align: top; }
+      .about-table tr:last-child th, .about-table tr:last-child td { border-bottom: 0; }
+      .about-table th { width: 190px; background: var(--surface2); font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+      .about-table td { color: var(--ink-soft); }
+      @media (max-width: 640px) {
+        .about-table th, .about-table td { display: block; width: auto; }
+        .about-table th { border-bottom: 0; padding-bottom: 4px; }
+        .about-table td { padding-top: 0; }
+      }
+      .qa { padding: 24px 0; border-bottom: 1px solid var(--line); }
+      .qa:first-of-type { padding-top: 4px; }
+      .qa:last-child { border-bottom: 0; }
+      .qa h3 { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18px; line-height: 1.6; margin: 0 0 8px; }
+      .qa .qmark { font-family: "Cormorant Garamond", serif; font-weight: 600; color: var(--gold-deep); margin-right: 10px; letter-spacing: .06em; }
+      .qa p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+      .search-box { max-width: 640px; margin: 44px auto 0; text-align: center; }
+      .search-box input {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); padding: 14px 18px;
+      }
+      .search-box input:focus { outline: 2px solid var(--gold); outline-offset: 2px; border-color: var(--gold); }
+      .search-count { font-size: 13px; color: var(--ink-soft); letter-spacing: .1em; margin: 14px 0 0; }
+      .search-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+      .search-list li { padding: 22px 4px; border-bottom: 1px solid var(--line); }
+      .search-list li[hidden] { display: none; }
+      .search-list a { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18.5px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+      .search-list a:hover { color: var(--gold-deep); text-decoration: underline; }
+      .search-list p { font-size: 13.5px; color: var(--ink-soft); margin: 6px 0 0; }
+      .search-list .surl { display: inline-block; font-size: 12px; color: var(--gold-deep); letter-spacing: .05em; margin-top: 6px; }
+      .search-empty { display: none; text-align: center; font-size: 14.5px; color: var(--ink-soft); padding: 36px 0 6px; margin: 0; }
+      .search-empty.show { display: block; }
+
+      footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 40px 0 48px; }
+      footer .f-top { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: flex-start; }
+      footer .fw-l { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .3em; font-size: 17px; }
+      footer .fw-j { font-size: 10px; letter-spacing: .42em; color: var(--ink-soft); font-weight: 700; margin-top: 3px; }
+      footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+      footer nav a { color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 700; }
+      footer nav a:hover { color: var(--ink); }
+      footer .fine { margin-top: 26px; font-size: 12px; color: var(--ink-soft); display: grid; gap: 5px; }
+      footer .fine p { margin: 0; }
+
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    
+      /* font-size floor (2026-12-13): body/nav >=14px, small labels >=12px */
+      .topnav a, .maison .points li, .btn, .digest p, .digest a.more,
+      .season-top .s-sub, .gift-col .gc-note, .gift p, .xmas-banner .xb-sub,
+      .year-cal .yc-lead, .cal p, .archive-card .ac-sub, .policy-box p,
+      .policy-box .p-names, .archive-note, .crumb, .subnav button,
+      .b-sec-head .season, .history-toggle-hint, .timeline .ev,
+      .item .code, .item p, .item .shop, .price-note, .search-count,
+      .search-list p, footer nav a, footer .fine { font-size: 14px; }
+      .wordmark .wm-j, .mobile-menu a .mm-en, .hero figcaption,
+      .gift .g-brand, .gift .price small, .gift .g-shop, .item .g-brand,
+      .cal .cal-m small, .item .no, .item .price .off, .item .price small,
+      footer .fw-j { font-size: 12px; }
+      body .mnav-top span { font-size: 12px; }
+      /* brand comparison table (/compare/) */
+      .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .cmp-table { border-collapse: collapse; min-width: 820px; width: 100%; font-size: 14px; line-height: 1.7; }
+      .cmp-table th, .cmp-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      .cmp-table thead th { background: var(--surface2); white-space: nowrap; }
+      .cmp-table tbody th { white-space: nowrap; background: var(--surface); position: sticky; left: 0; }
+      .cmp-table tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+      .cmp-note { font-size: 14px; color: var(--ink-soft); margin-top: 14px; }
+      .cmp-card { display: block; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 26px 22px; margin: 0 0 8px; box-shadow: var(--shadow); }
+      .cmp-card .en { font-family: "Cormorant Garamond", serif; letter-spacing: .4em; font-size: 13px; color: var(--gold-deep); display: block; }
+      .cmp-card h2 { margin: 8px 0 6px; font-size: clamp(21px, 3.4vw, 27px); }
+      .cmp-card p { margin: 0 auto 14px; max-width: 640px; font-size: 14px; color: var(--ink-soft); }
+      .cmp-card .btn { display: inline-block; }
+    </style>
+  <style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#22304f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="wordmark" href="/">
+          <span class="wm-l">BRAND MANIA</span>
+          <span class="wm-j">ブランドマニア</span>
+        </a>
+        <nav class="topnav" aria-label="メインナビゲーション">
+          <a href="/">トップ</a>
+          <a href="/herve-chapelier/">エルベシャプリエ</a>
+          <a href="/il-bisonte/">イルビゾンテ</a>
+          <a href="/anteprima/">アンテプリマ</a>
+          <a href="/dr-vranjes/">ドットール・ヴラニエス</a>
+          <a href="/4c/">4℃</a>
+          <a href="/coach/">コーチ</a>
+          <a href="/furla/">フルラ</a>
+          <a href="/ete/">エテ</a>
+          <a href="/agete/">アガット</a>
+          <a href="/starjewelry/">スタージュエリー</a>
+          <a href="/vendomeaoyama/">ヴァンドーム青山</a>
+          <a href="/features/">特集一覧</a>
+          <a href="/search/">検索</a>
+        </nav>
+        <button class="hamburger" type="button" id="hamburger-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="sr-only">メニュー</span>
+        </button>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション">
+        <div class="wrap mobile-menu-in">
+          <a href="/">トップ<span class="mm-en">TOP</span></a>
+          <a href="/herve-chapelier/">エルベシャプリエ<span class="mm-en">HERVÉ CHAPELIER</span></a>
+          <a href="/il-bisonte/">イルビゾンテ<span class="mm-en">IL BISONTE</span></a>
+          <a href="/anteprima/">アンテプリマ<span class="mm-en">ANTEPRIMA</span></a>
+          <a href="/dr-vranjes/">ドットール・ヴラニエス<span class="mm-en">DR. VRANJES</span></a>
+          <a href="/4c/">4℃<span class="mm-en">4℃ YONDOSHI</span></a>
+          <a href="/coach/">コーチ<span class="mm-en">COACH</span></a>
+          <a href="/furla/">フルラ<span class="mm-en">FURLA</span></a>
+          <a href="/ete/">エテ<span class="mm-en">ETE</span></a>
+          <a href="/agete/">アガット<span class="mm-en">AGETE</span></a>
+          <a href="/starjewelry/">スタージュエリー<span class="mm-en">STAR JEWELRY</span></a>
+          <a href="/vendomeaoyama/">ヴァンドーム青山<span class="mm-en">VENDOME AOYAMA</span></a>
+          <a href="/features/">特集一覧<span class="mm-en">FEATURE ARCHIVE</span></a>
+          <a href="/features/christmas-2026/">クリスマス特集 2026<span class="mm-en">CHRISTMAS 2026</span></a>
+          <a href="/compare/">ブランド比較表 <span class="mm-en">COMPARE</span></a>
+            <a aria-current="page" href="/privacy/">プライバシーポリシー <span class="mm-en">PRIVACY</span></a>
+            <a href="/search/">検索<span class="mm-en">SEARCH</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="view active" data-view="privacy">
+        <div class="wrap">
+          <p class="crumb"><a href="/">トップ</a> ／ プライバシーポリシー</p>
+          <div class="b-hero">
+            <span class="meta">PRIVACY POLICY</span>
+            <div class="latin-name">Privacy Policy</div>
+            <h1>プライバシーポリシー</h1>
+            <p class="lead">ブランドマニア（以下「当サイト」）における個人情報の取り扱いについてご案内します。運営はブランドマニア編集部です。</p>
+          </div>
+          <section class="b-sec">
+            <div class="b-sec-head"><span class="en">ACCESS ANALYSIS</span><h2>アクセス解析について</h2></div>
+            <div class="prose">
+              <p>当サイトでは、サイトの利用状況を把握するためにアクセス解析ツール（Cloudflare Web Analytics）を利用しています。解析にあたって送信される情報は、Cloudflare社のプライバシーポリシーに基づいて取り扱われます。</p>
+            </div>
+          </section>
+          <section class="b-sec">
+            <div class="b-sec-head"><span class="en">ADVERTISING</span><h2>広告について</h2></div>
+            <div class="prose">
+              <p>当サイトにはアフィリエイトリンクが含まれます。リンク先の販売ページでの購入や、広告配信事業者による情報の取り扱いについては、各事業者のプライバシーポリシーをご確認ください。</p>
+            </div>
+          </section>
+          <section class="b-sec">
+            <div class="b-sec-head"><span class="en">CONTACT</span><h2>お問い合わせについて</h2></div>
+            <div class="prose">
+              <p>お問い合わせフォーム（Googleフォーム）からいただいた内容は、お問い合わせへの対応のために利用します。フォームの利用にあたっては、Google社のプライバシーポリシーが適用されます。お問い合わせは<a href="https://forms.gle/dz1jxnZqjjKKRF8y8" target="_blank" rel="noopener">お問い合わせフォーム</a>からお願いします。</p>
+              <p>運営者情報は<a href="/about/">運営者情報</a>のページにまとめています。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="f-top">
+          <div>
+            <div class="fw-l">BRAND MANIA</div>
+            <div class="fw-j">ブランドマニア</div>
+          </div>
+          <nav aria-label="フッターナビゲーション">
+            <a href="/">トップ</a>
+            <a href="/herve-chapelier/">エルベシャプリエ</a>
+            <a href="/il-bisonte/">イルビゾンテ</a>
+            <a href="/anteprima/">アンテプリマ</a>
+            <a href="/dr-vranjes/">ドットール・ヴラニエス</a>
+            <a href="/4c/">4℃</a>
+            <a href="/coach/">コーチ</a>
+            <a href="/furla/">フルラ</a>
+            <a href="/ete/">エテ</a>
+            <a href="/agete/">アガット</a>
+            <a href="/starjewelry/">スタージュエリー</a>
+            <a href="/vendomeaoyama/">ヴァンドーム青山</a>
+            <a href="/features/">特集一覧</a>
+            <a href="/features/christmas-2026/">クリスマス特集 2026</a>
+            <a href="/search/">サイト内検索</a>
+            <a href="/faq/">よくある質問</a>
+            <a href="/compare/">ブランド比較表</a>
+            <a href="/about/">運営者情報</a>
+            <a href="/privacy/">プライバシーポリシー</a>
+            <a href="https://forms.gle/dz1jxnZqjjKKRF8y8" target="_blank" rel="noopener">お問い合わせ</a>
+          </nav>
+        </div>
+        <div class="fine">
+          <p>当サイトにはアフィリエイトリンクが含まれます。商品画像は販売ページ等の掲載写真です。実際の色・仕様は販売ページでご確認ください。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+(function () {
+/* ---------- hamburger menu ---------- */
+        var hamburgerBtn = document.getElementById("hamburger-btn");
+        var mobileMenu = document.getElementById("mobile-menu");
+        function closeMenu(focusBack) {
+          if (!mobileMenu || !hamburgerBtn) return;
+          mobileMenu.classList.remove("is-open");
+          hamburgerBtn.classList.remove("is-open");
+          hamburgerBtn.setAttribute("aria-expanded", "false");
+          hamburgerBtn.setAttribute("aria-label", "メニューを開く");
+          if (focusBack) hamburgerBtn.focus();
+        }
+        function toggleMenu() {
+          if (!mobileMenu || !hamburgerBtn) return;
+          var open = mobileMenu.classList.toggle("is-open");
+          hamburgerBtn.classList.toggle("is-open", open);
+          hamburgerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          hamburgerBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+        }
+        if (hamburgerBtn) hamburgerBtn.addEventListener("click", toggleMenu);
+        if (mobileMenu) {
+          var mobileLinks = mobileMenu.querySelectorAll("a");
+          for (var m = 0; m < mobileLinks.length; m++) {
+            mobileLinks[m].addEventListener("click", function () { closeMenu(false); });
+          }
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mobileMenu && mobileMenu.classList.contains("is-open")) closeMenu(true);
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 680) closeMenu(false);
+        });
+        
+/* ---------- history accordion ---------- */
+        function setHistoryOpen(btn, open) {
+          if (!btn) return;
+          var bodyId = btn.getAttribute("aria-controls");
+          var body = bodyId ? document.getElementById(bodyId) : null;
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          var icon = btn.querySelector(".history-toggle-icon");
+          if (icon) icon.textContent = open ? "−" : "+";
+          var hint = btn.querySelector(".history-toggle-hint");
+          if (hint) hint.textContent = open ? "タップで閉じる" : "タップで開く";
+          if (body) {
+            if (open) { body.removeAttribute("hidden"); } else { body.setAttribute("hidden", ""); }
+          }
+        }
+        function openHistorySection(section) {
+          if (!section) return;
+          var btn = section.querySelector(".history-toggle");
+          if (btn && btn.getAttribute("aria-expanded") !== "true") setHistoryOpen(btn, true);
+        }
+        var historyBtns = document.querySelectorAll(".history-toggle");
+        for (var h = 0; h < historyBtns.length; h++) {
+          historyBtns[h].addEventListener("click", function () {
+            var isOpen = this.getAttribute("aria-expanded") === "true";
+            setHistoryOpen(this, !isOpen);
+          });
+        }
+
+        /* ---------- site search ---------- */
+        var searchInput = document.getElementById("site-search-input");
+        var searchIndex = document.getElementById("search-index");
+        var searchCount = document.getElementById("search-count");
+        var searchEmpty = document.getElementById("search-empty");
+        function runSearch() {
+          if (!searchInput || !searchIndex) return;
+          var terms = searchInput.value.replace(/　/g, " ").toLowerCase().split(/\s+/).filter(function (t) { return t !== ""; });
+          var items = searchIndex.querySelectorAll("li[data-k]");
+          var shown = 0;
+          for (var s = 0; s < items.length; s++) {
+            var hay = (items[s].getAttribute("data-k") + " " + items[s].textContent).toLowerCase();
+            var match = true;
+            for (var t = 0; t < terms.length; t++) {
+              if (hay.indexOf(terms[t]) === -1) { match = false; break; }
+            }
+            if (match) { items[s].removeAttribute("hidden"); shown++; } else { items[s].setAttribute("hidden", ""); }
+          }
+          if (searchCount) {
+            searchCount.textContent = terms.length === 0 ? "全" + items.length + "ページ" : shown + "ページが見つかりました";
+          }
+          if (searchEmpty) {
+            if (shown === 0) { searchEmpty.classList.add("show"); } else { searchEmpty.classList.remove("show"); }
+          }
+        }
+        if (searchInput) {
+          searchInput.addEventListener("input", runSearch);
+          runSearch();
+        }
+
+        var scrollBtns = document.querySelectorAll("[data-scroll]");
+        for (var k = 0; k < scrollBtns.length; k++) {
+          scrollBtns[k].addEventListener("click", function () {
+            var el = document.getElementById(this.getAttribute("data-scroll"));
+            if (el) {
+              if (el.querySelector && el.querySelector(".history-toggle")) {
+                openHistorySection(el);
+                requestAnimationFrame(function () {
+                  el.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+              } else {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }
+          });
+        }
+      
+/* ---------- site search filter ---------- */
+  var sIn = document.getElementById("site-search-input");
+  if (sIn) {
+    var sList = document.getElementById("search-index");
+    var sItems = sList ? Array.prototype.slice.call(sList.querySelectorAll("li")) : [];
+    var sCount = document.getElementById("search-count");
+    var sEmpty = document.getElementById("search-empty");
+    sIn.addEventListener("input", function () {
+      var q = sIn.value.trim().toLowerCase();
+      var shown = 0;
+      sItems.forEach(function (li) {
+        var hit = !q || (li.getAttribute("data-k") + " " + li.textContent).toLowerCase().indexOf(q) !== -1;
+        li.style.display = hit ? "" : "none";
+        if (hit) shown++;
+      });
+      if (sCount) sCount.textContent = q ? ("「" + sIn.value.trim() + "」の検索結果：" + shown + "ページ") : ("全" + sItems.length + "ページ");
+      if (sEmpty) sEmpty.style.display = shown === 0 ? "block" : "none";
+    });
+  }
+})();
+    </script>
+  <button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>(function(){var t=document.querySelector('.mnav-top');if(!t)return;window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>420);},{passive:true});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script></body>
+</html>

@@ -435,6 +435,33 @@
       footer .fine p { margin: 0; }
 
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    
+      /* font-size floor (2026-12-13): body/nav >=14px, small labels >=12px */
+      .topnav a, .maison .points li, .btn, .digest p, .digest a.more,
+      .season-top .s-sub, .gift-col .gc-note, .gift p, .xmas-banner .xb-sub,
+      .year-cal .yc-lead, .cal p, .archive-card .ac-sub, .policy-box p,
+      .policy-box .p-names, .archive-note, .crumb, .subnav button,
+      .b-sec-head .season, .history-toggle-hint, .timeline .ev,
+      .item .code, .item p, .item .shop, .price-note, .search-count,
+      .search-list p, footer nav a, footer .fine { font-size: 14px; }
+      .wordmark .wm-j, .mobile-menu a .mm-en, .hero figcaption,
+      .gift .g-brand, .gift .price small, .gift .g-shop, .item .g-brand,
+      .cal .cal-m small, .item .no, .item .price .off, .item .price small,
+      footer .fw-j { font-size: 12px; }
+      body .mnav-top span { font-size: 12px; }
+      /* brand comparison table (/compare/) */
+      .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .cmp-table { border-collapse: collapse; min-width: 820px; width: 100%; font-size: 14px; line-height: 1.7; }
+      .cmp-table th, .cmp-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      .cmp-table thead th { background: var(--surface2); white-space: nowrap; }
+      .cmp-table tbody th { white-space: nowrap; background: var(--surface); position: sticky; left: 0; }
+      .cmp-table tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+      .cmp-note { font-size: 14px; color: var(--ink-soft); margin-top: 14px; }
+      .cmp-card { display: block; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 26px 22px; margin: 0 0 8px; box-shadow: var(--shadow); }
+      .cmp-card .en { font-family: "Cormorant Garamond", serif; letter-spacing: .4em; font-size: 13px; color: var(--gold-deep); display: block; }
+      .cmp-card h2 { margin: 8px 0 6px; font-size: clamp(21px, 3.4vw, 27px); }
+      .cmp-card p { margin: 0 auto 14px; max-width: 640px; font-size: 14px; color: var(--ink-soft); }
+      .cmp-card .btn { display: inline-block; }
     </style>
   <style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#22304f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
   <body>
@@ -483,7 +510,9 @@
           <a href="/vendomeaoyama/">ヴァンドーム青山<span class="mm-en">VENDOME AOYAMA</span></a>
           <a href="/features/">特集一覧<span class="mm-en">FEATURE ARCHIVE</span></a>
           <a href="/features/christmas-2026/">クリスマス特集 2026<span class="mm-en">CHRISTMAS 2026</span></a>
-          <a href="/search/">検索<span class="mm-en">SEARCH</span></a>
+          <a href="/compare/">ブランド比較表 <span class="mm-en">COMPARE</span></a>
+            <a href="/privacy/">プライバシーポリシー <span class="mm-en">PRIVACY</span></a>
+            <a href="/search/">検索<span class="mm-en">SEARCH</span></a>
         </div>
       </nav>
     </header>
@@ -504,10 +533,18 @@
               <tr><th>サイト名</th><td>ブランドマニア（BRAND MANIA）</td></tr>
               <tr><th>URL</th><td>https://bland.xxxxxxxx.jp/</td></tr>
               <tr><th>開設</th><td>2006年</td></tr>
-              <tr><th>運営</th><td>ブランドマニア（本サイトの運営者）</td></tr>
+              <tr><th>運営</th><td>ブランドマニア編集部</td></tr>
               <tr><th>内容</th><td>時を超えて愛されるブランドの歴史、最新ニュース、今シーズンのおすすめアイテムの紹介と、季節のギフト特集の掲載</td></tr>
               <tr><th>掲載情報の出典</th><td>各ブランドの公式発表・報道をもとに編集しています。情報の時点は各ページに記載しています。</td></tr>
             </table>
+          </section>
+          <section class="b-sec">
+            <div class="b-sec-head"><span class="en">HOW WE RESEARCH</span><h2>調べ方について</h2></div>
+            <div class="prose">
+              <p>ブランドマニア編集部では、各ブランドの公式発表や公式オンラインストア、百貨店・販売店の公式情報をもとに、歴史や新作の内容を確かめながら記事をまとめています。情報の時点は各ページに記載しています。</p>
+              <p>商品の紹介では、販売ページに掲載された実物の写真と価格を確認したうえで掲載しています。価格や在庫は日々変わりますので、最新の内容はリンク先の販売ページでご確認ください。</p>
+              <p>個人情報の取り扱いについては、<a href="/privacy/">プライバシーポリシー</a>にまとめています。</p>
+            </div>
           </section>
           <section class="b-sec">
             <div class="b-sec-head"><span class="en">ADVERTISING</span><h2>広告について</h2></div>
@@ -553,7 +590,9 @@
             <a href="/features/christmas-2026/">クリスマス特集 2026</a>
             <a href="/search/">サイト内検索</a>
             <a href="/faq/">よくある質問</a>
+            <a href="/compare/">ブランド比較表</a>
             <a href="/about/">運営者情報</a>
+            <a href="/privacy/">プライバシーポリシー</a>
             <a href="https://forms.gle/dz1jxnZqjjKKRF8y8" target="_blank" rel="noopener">お問い合わせ</a>
           </nav>
         </div>

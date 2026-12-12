@@ -435,6 +435,33 @@
       footer .fine p { margin: 0; }
 
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    
+      /* font-size floor (2026-12-13): body/nav >=14px, small labels >=12px */
+      .topnav a, .maison .points li, .btn, .digest p, .digest a.more,
+      .season-top .s-sub, .gift-col .gc-note, .gift p, .xmas-banner .xb-sub,
+      .year-cal .yc-lead, .cal p, .archive-card .ac-sub, .policy-box p,
+      .policy-box .p-names, .archive-note, .crumb, .subnav button,
+      .b-sec-head .season, .history-toggle-hint, .timeline .ev,
+      .item .code, .item p, .item .shop, .price-note, .search-count,
+      .search-list p, footer nav a, footer .fine { font-size: 14px; }
+      .wordmark .wm-j, .mobile-menu a .mm-en, .hero figcaption,
+      .gift .g-brand, .gift .price small, .gift .g-shop, .item .g-brand,
+      .cal .cal-m small, .item .no, .item .price .off, .item .price small,
+      footer .fw-j { font-size: 12px; }
+      body .mnav-top span { font-size: 12px; }
+      /* brand comparison table (/compare/) */
+      .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .cmp-table { border-collapse: collapse; min-width: 820px; width: 100%; font-size: 14px; line-height: 1.7; }
+      .cmp-table th, .cmp-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      .cmp-table thead th { background: var(--surface2); white-space: nowrap; }
+      .cmp-table tbody th { white-space: nowrap; background: var(--surface); position: sticky; left: 0; }
+      .cmp-table tbody th a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+      .cmp-note { font-size: 14px; color: var(--ink-soft); margin-top: 14px; }
+      .cmp-card { display: block; text-align: center; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 26px 22px; margin: 0 0 8px; box-shadow: var(--shadow); }
+      .cmp-card .en { font-family: "Cormorant Garamond", serif; letter-spacing: .4em; font-size: 13px; color: var(--gold-deep); display: block; }
+      .cmp-card h2 { margin: 8px 0 6px; font-size: clamp(21px, 3.4vw, 27px); }
+      .cmp-card p { margin: 0 auto 14px; max-width: 640px; font-size: 14px; color: var(--ink-soft); }
+      .cmp-card .btn { display: inline-block; }
     </style>
   <style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#22304f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
   <body>
@@ -483,7 +510,9 @@
           <a href="/vendomeaoyama/">ヴァンドーム青山<span class="mm-en">VENDOME AOYAMA</span></a>
           <a href="/features/">特集一覧<span class="mm-en">FEATURE ARCHIVE</span></a>
           <a href="/features/christmas-2026/">クリスマス特集 2026<span class="mm-en">CHRISTMAS 2026</span></a>
-          <a aria-current="page" href="/search/">検索<span class="mm-en">SEARCH</span></a>
+          <a href="/compare/">ブランド比較表 <span class="mm-en">COMPARE</span></a>
+            <a href="/privacy/">プライバシーポリシー <span class="mm-en">PRIVACY</span></a>
+            <a aria-current="page" href="/search/">検索<span class="mm-en">SEARCH</span></a>
         </div>
       </nav>
     </header>
@@ -498,7 +527,7 @@
             <h1>サイト内検索</h1>
             <p class="lead">ブランド名やキーワードを入力すると、ブランドマニアの全ページ（ブランドページ・特集・運営者情報・FAQ）から絞り込めます。</p>
           </div>
-          <div class="search-box"><input type="search" id="site-search-input" placeholder="例：トート、ジュエリー、ギフト、革" aria-label="サイト内検索キーワード" /><p class="search-count" id="search-count">全16ページ</p></div>
+          <div class="search-box"><input type="search" id="site-search-input" placeholder="例：トート、ジュエリー、ギフト、革" aria-label="サイト内検索キーワード" /><p class="search-count" id="search-count">全18ページ</p></div>
           <ul class="search-list" id="search-index">
             <li data-k="トップ ブランドマニア ホーム 一覧 トップ｜BRAND MANIA ブランドマニア エルベシャプリエ、イルビゾンテ、アンテプリマ、ドットール・ヴラニエス、4℃、コーチ、フルラ、エテ、アガット、スタージュエリー、ヴァンドーム青山。11のブランドの歴史、最新ニュース、おすすめアイテムと季節のギフト特集を紹介するトップページ。"><a href="/">トップ｜BRAND MANIA ブランドマニア</a><p>エルベシャプリエ、イル ビゾンテ、アンテプリマ、ドットール・ヴラニエス、4℃、コーチ、フルラ、エテ、アガット、スタージュエリー、ヴァンドーム青山。11のブランドの歴史、最新ニュース、おすすめアイテムと季節のギフト特集を紹介するトップページ。</p><span class="surl">bland.xxxxxxxx.jp/</span></li>
             <li data-k="エルベシャプリエ トート ナイロン フランス バッグ エルベシャプリエ HERVÉ CHAPELIER 1976年創業、2026年に50周年を迎えたフランスのバッグブランド。舟形トートの歴史、最新ニュース、おすすめアイテムを紹介します。"><a href="/herve-chapelier/">エルベシャプリエ HERVÉ CHAPELIER</a><p>1976年創業、2026年に50周年を迎えたフランスのバッグブランド。舟形トートの歴史、最新ニュース、おすすめアイテムを紹介します。</p><span class="surl">bland.xxxxxxxx.jp/herve-chapelier/</span></li>
@@ -516,7 +545,7 @@
             <li data-k="クリスマス ギフト プレゼント ティファニー ディオール シャネル グッチ ブルガリ クリスマス特集 2026 2026年のクリスマスギフト6品を厳選。ティファニー、ディオール、シャネル、グッチ、ブルガリ、ドットール・ヴラニエスの実物写真とともに紹介します。"><a href="/features/christmas-2026/">クリスマス特集 2026</a><p>2026年のクリスマスギフト6品を厳選。ティファニー、ディオール、シャネル、グッチ、ブルガリ、ドットール・ヴラニエスの実物写真とともに紹介します。</p><span class="surl">bland.xxxxxxxx.jp/features/christmas-2026/</span></li>
             <li data-k="FAQ 質問 購入方法 価格 在庫 問い合わせ よくある質問 FAQ ブランドの選び方、購入方法、リンク先の販売ページ、価格や在庫の確認方法など、読者から多く寄せられる疑問への回答をまとめています。"><a href="/faq/">よくある質問 FAQ</a><p>ブランドの選び方、購入方法、リンク先の販売ページ、価格や在庫の確認方法など、読者から多く寄せられる疑問への回答をまとめています。</p><span class="surl">bland.xxxxxxxx.jp/faq/</span></li>
             <li data-k="運営者情報 運営 サイトについて 広告 アフィリエイト 問い合わせ 運営者情報 ABOUT ブランドマニアの運営者情報、掲載情報の出典、広告（アフィリエイト）についての考え方、お問い合わせについてご案内します。"><a href="/about/">運営者情報 ABOUT</a><p>ブランドマニアの運営者情報、掲載情報の出典、広告（アフィリエイト）についての考え方、お問い合わせについてご案内します。</p><span class="surl">bland.xxxxxxxx.jp/about/</span></li>
-          </ul>
+          <li data-k="比較表 ブランド比較 価格帯 贈り物 ギフト 創業年 発祥国"><a href="/compare/">11ブランド比較表</a><p>11ブランドの価格帯・代表アイテム・贈り相手の目安・創業年・発祥国を横並びで比べられます。</p><span class="surl">bland.xxxxxxxx.jp/compare/</span></li><li data-k="プライバシーポリシー 個人情報 アクセス解析"><a href="/privacy/">プライバシーポリシー</a><p>アクセス解析・広告・お問い合わせにおける個人情報の取り扱いについて。</p><span class="surl">bland.xxxxxxxx.jp/privacy/</span></li></ul>
           <p class="search-empty" id="search-empty">該当するページが見つかりませんでした。キーワードを変えてお試しください。</p>
         </div>
       </div>
@@ -546,7 +575,9 @@
             <a href="/features/christmas-2026/">クリスマス特集 2026</a>
             <a href="/search/">サイト内検索</a>
             <a href="/faq/">よくある質問</a>
+            <a href="/compare/">ブランド比較表</a>
             <a href="/about/">運営者情報</a>
+            <a href="/privacy/">プライバシーポリシー</a>
             <a href="https://forms.gle/dz1jxnZqjjKKRF8y8" target="_blank" rel="noopener">お問い合わせ</a>
           </nav>
         </div>
