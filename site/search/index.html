@@ -465,6 +465,11 @@
       /* first-view CTA (Gemini 2026-12-11) */
       .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 26px 0 6px; }
       .hero-cta .btn-primary { background: var(--ink); color: var(--bg); }
+      /* deep-dive sections (2026-12-26) */
+      .prose h3 { font-size: 17px; margin: 22px 0 8px; }
+      .deep-list { margin: 10px 0 14px; padding-left: 1.2em; line-height: 1.9; font-size: 14px; }
+      .deep-list a { color: var(--ink); border-bottom: 1px solid var(--gold); text-decoration: none; }
+      .prose a { color: var(--ink); border-bottom: 1px solid var(--gold); text-decoration: none; }
     </style>
   <style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#22304f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
   <body>
@@ -518,6 +523,8 @@
           <a href="/features/">特集一覧<span class="mm-en">FEATURE ARCHIVE</span></a>
           <a href="/features/christmas-2026/">クリスマス特集 2026<span class="mm-en">CHRISTMAS 2026</span></a>
           <a href="/compare/">ブランド比較表 <span class="mm-en">COMPARE</span></a>
+            <a href="/price/">価格帯別ガイド <span class="mm-en">PRICE</span></a>
+            <a href="/gift/">ギフト用途別ガイド <span class="mm-en">GIFT</span></a>
             <a href="/privacy/">プライバシーポリシー <span class="mm-en">PRIVACY</span></a>
             <a aria-current="page" href="/search/">検索<span class="mm-en">SEARCH</span></a>
         </div>
@@ -535,7 +542,7 @@
             <p class="lead">ブランド名やキーワードを入力すると、ブランドマニアの全ページ（ブランドページ・特集・運営者情報・FAQ）から絞り込めます。</p>
           </div>
           <div class="b-sec-head"><span class="en">KEYWORD</span><h2>キーワードでページを探す</h2></div>
-          <div class="search-box"><input type="search" id="site-search-input" placeholder="例：トート、ジュエリー、ギフト、革" aria-label="サイト内検索キーワード" /><p class="search-count" id="search-count">全20ページ</p></div>
+          <div class="search-box"><input type="search" id="site-search-input" placeholder="例：トート、ジュエリー、ギフト、革" aria-label="サイト内検索キーワード" /><p class="search-count" id="search-count">全22ページ</p></div>
           <ul class="search-list" id="search-index">
             <li data-k="トップ ブランドマニア ホーム 一覧 トップ｜BRAND MANIA ブランドマニア エルベシャプリエ、イルビゾンテ、アンテプリマ、ドットール・ヴラニエス、4℃、コーチ、フルラ、エテ、アガット、スタージュエリー、ヴァンドーム青山、サマンサタバサ、ケイト・スペード ニューヨーク。13のブランドの歴史、最新ニュース、おすすめアイテムと季節のギフト特集を紹介するトップページ。"><a href="/">トップ｜BRAND MANIA ブランドマニア</a><p>エルベシャプリエ、イル ビゾンテ、アンテプリマ、ドットール・ヴラニエス、4℃、コーチ、フルラ、エテ、アガット、スタージュエリー、ヴァンドーム青山、サマンサタバサ、ケイト・スペード ニューヨーク。13のブランドの歴史、最新ニュース、おすすめアイテムと季節のギフト特集を紹介するトップページ。</p><span class="surl">bland.xxxxxxxx.jp/</span></li>
             <li data-k="エルベシャプリエ トート ナイロン フランス バッグ エルベシャプリエ HERVÉ CHAPELIER 1976年創業、2026年に50周年を迎えたフランスのバッグブランド。舟形トートの歴史、最新ニュース、おすすめアイテムを紹介します。"><a href="/herve-chapelier/">エルベシャプリエ HERVÉ CHAPELIER</a><p>1976年創業、2026年に50周年を迎えたフランスのバッグブランド。舟形トートの歴史、最新ニュース、おすすめアイテムを紹介します。</p><span class="surl">bland.xxxxxxxx.jp/herve-chapelier/</span></li>
@@ -555,7 +562,7 @@
             <li data-k="クリスマス ギフト プレゼント ティファニー ディオール シャネル グッチ ブルガリ クリスマス特集 2026 2026年のクリスマスギフト6品を厳選。ティファニー、ディオール、シャネル、グッチ、ブルガリ、ドットール・ヴラニエスの実物写真とともに紹介します。"><a href="/features/christmas-2026/">クリスマス特集 2026</a><p>2026年のクリスマスギフト6品を厳選。ティファニー、ディオール、シャネル、グッチ、ブルガリ、ドットール・ヴラニエスの実物写真とともに紹介します。</p><span class="surl">bland.xxxxxxxx.jp/features/christmas-2026/</span></li>
             <li data-k="FAQ 質問 購入方法 価格 在庫 問い合わせ よくある質問 FAQ ブランドの選び方、購入方法、リンク先の販売ページ、価格や在庫の確認方法など、読者から多く寄せられる疑問への回答をまとめています。"><a href="/faq/">よくある質問 FAQ</a><p>ブランドの選び方、購入方法、リンク先の販売ページ、価格や在庫の確認方法など、読者から多く寄せられる疑問への回答をまとめています。</p><span class="surl">bland.xxxxxxxx.jp/faq/</span></li>
             <li data-k="運営者情報 運営 サイトについて 広告 アフィリエイト 問い合わせ 運営者情報 ABOUT ブランドマニアの運営者情報、掲載情報の出典、広告（アフィリエイト）についての考え方、お問い合わせについてご案内します。"><a href="/about/">運営者情報 ABOUT</a><p>ブランドマニアの運営者情報、掲載情報の出典、広告（アフィリエイト）についての考え方、お問い合わせについてご案内します。</p><span class="surl">bland.xxxxxxxx.jp/about/</span></li>
-          <li data-k="比較表 ブランド比較 価格帯 贈り物 ギフト 創業年 発祥国"><a href="/compare/">13ブランド比較表</a><p>13ブランドの価格帯・代表アイテム・贈り相手の目安・創業年・発祥国を横並びで比べられます。</p><span class="surl">bland.xxxxxxxx.jp/compare/</span></li><li data-k="プライバシーポリシー 個人情報 アクセス解析"><a href="/privacy/">プライバシーポリシー</a><p>アクセス解析・広告・お問い合わせにおける個人情報の取り扱いについて。</p><span class="surl">bland.xxxxxxxx.jp/privacy/</span></li></ul>
+          <li data-k="比較表 ブランド比較 価格帯 贈り物 ギフト 創業年 発祥国"><a href="/compare/">13ブランド比較表</a><p>13ブランドの価格帯・代表アイテム・贈り相手の目安・創業年・発祥国を横並びで比べられます。</p><span class="surl">bland.xxxxxxxx.jp/compare/</span></li><li data-k="プライバシーポリシー 個人情報 アクセス解析"><a href="/privacy/">プライバシーポリシー</a><p>アクセス解析・広告・お問い合わせにおける個人情報の取り扱いについて。</p><span class="surl">bland.xxxxxxxx.jp/privacy/</span></li><li data-k="価格帯 予算 1万円 3万円台 ブランドバッグ 価格"><a href="/price/">価格帯別ブランドガイド</a><p>1万円前後、1万〜4万円台、4万円台からと、予算からブランドを探せる入口です。</p><span class="surl">bland.xxxxxxxx.jp/price/</span></li><li data-k="ギフト プレゼント 誕生日 記念日 母の日 贈り物"><a href="/gift/">ギフト用途別ブランドガイド</a><p>誕生日、記念日、新築・引っ越しのお祝いなど、贈り相手や場面からブランドを探せる入口です。</p><span class="surl">bland.xxxxxxxx.jp/gift/</span></li></ul>
           <p class="search-empty" id="search-empty">該当するページが見つかりませんでした。キーワードを変えてお試しください。</p>
         </div>
       </div>
@@ -588,6 +595,8 @@
             <a href="/search/">サイト内検索</a>
             <a href="/faq/">よくある質問</a>
             <a href="/compare/">ブランド比較表</a>
+            <a href="/price/">価格帯別ガイド</a>
+            <a href="/gift/">ギフト用途別ガイド</a>
             <a href="/about/">運営者情報</a>
             <a href="/privacy/">プライバシーポリシー</a>
             <a href="https://forms.gle/dz1jxnZqjjKKRF8y8" target="_blank" rel="noopener">お問い合わせ</a>

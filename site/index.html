@@ -466,6 +466,11 @@
       /* first-view CTA (Gemini 2026-12-11) */
       .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 26px 0 6px; }
       .hero-cta .btn-primary { background: var(--ink); color: var(--bg); }
+      /* deep-dive sections (2026-12-26) */
+      .prose h3 { font-size: 17px; margin: 22px 0 8px; }
+      .deep-list { margin: 10px 0 14px; padding-left: 1.2em; line-height: 1.9; font-size: 14px; }
+      .deep-list a { color: var(--ink); border-bottom: 1px solid var(--gold); text-decoration: none; }
+      .prose a { color: var(--ink); border-bottom: 1px solid var(--gold); text-decoration: none; }
     </style>
   <style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#22304f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
   <body>
@@ -519,6 +524,8 @@
           <a href="/features/">特集一覧<span class="mm-en">FEATURE ARCHIVE</span></a>
           <a href="/features/christmas-2026/">クリスマス特集 2026<span class="mm-en">CHRISTMAS 2026</span></a>
           <a href="/compare/">ブランド比較表 <span class="mm-en">COMPARE</span></a>
+            <a href="/price/">価格帯別ガイド <span class="mm-en">PRICE</span></a>
+            <a href="/gift/">ギフト用途別ガイド <span class="mm-en">GIFT</span></a>
             <a href="/privacy/">プライバシーポリシー <span class="mm-en">PRIVACY</span></a>
             <a href="/search/">検索<span class="mm-en">SEARCH</span></a>
         </div>
@@ -636,7 +643,7 @@
             <a class="cmp-card" href="/compare/">
               <span class="en">BRAND COMPARISON</span>
               <h2>13ブランド比較表</h2>
-              <p>価格帯、代表アイテム、贈り相手の目安、創業年と発祥国を、13ブランド横並びで比べられます。贈り物選びの最初の手がかりにどうぞ。</p>
+              <p>価格帯、代表アイテム、贈り相手の目安、創業年と発祥国を、13ブランド横並びで比べられます。予算から探す<a href="/price/">価格帯別ガイド</a>、贈り相手から探す<a href="/gift/">ギフト用途別ガイド</a>もどうぞ。</p>
               <span class="btn">比較表を見る →</span>
             </a>
           </section>
@@ -979,6 +986,8 @@
             <a href="/search/">サイト内検索</a>
             <a href="/faq/">よくある質問</a>
             <a href="/compare/">ブランド比較表</a>
+            <a href="/price/">価格帯別ガイド</a>
+            <a href="/gift/">ギフト用途別ガイド</a>
             <a href="/about/">運営者情報</a>
             <a href="/privacy/">プライバシーポリシー</a>
             <a href="https://forms.gle/dz1jxnZqjjKKRF8y8" target="_blank" rel="noopener">お問い合わせ</a>
